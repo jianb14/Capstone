@@ -1,0 +1,42 @@
+{% extends 'client/base.html' %}
+
+{% block content %}
+<h2>Customer Profile</h2>
+
+<p>Welcome, {{ user.username }}</p>
+<a href="{% url 'create_booking' %}">Create Booking</a>
+
+<h3>Your Bookings</h3>
+
+{% for b in bookings %}
+<div style="border:1px solid #ddd; padding:10px; margin:10px 0;">
+  <p><b>ID:</b> {{ b.id }}</p>
+  <p><b>Event:</b> {{ b.event_type }}</p>
+  <p><b>Date:</b> {{ b.event_date }}</p>
+  <p><b>Status:</b> {{ b.get_status_display }}</p>
+
+  <a href="{% url 'view_booking' b.id %}">View</a>
+
+  {% if b.status == 'pending' %}
+    | <a href="{% url 'edit_booking' b.id %}">Edit</a>
+    | <a href="{% url 'delete_booking' b.id %}">Delete</a>
+
+  {% elif b.status == 'confirmed' and not b.edit_requested and not b.edit_allowed %}
+    | <a href="{% url 'request_edit_booking' b.id %}">Request Edit</a>
+    | <a href="{% url 'request_cancel_booking' b.id %}">Request Cancel</a>
+
+  {% elif b.edit_requested %}
+    | <i>Waiting for edit approval</i>
+
+  {% elif b.edit_allowed %}
+    | <a href="{% url 'edit_booking' b.id %}">Edit (Approved)</a>
+
+  {% elif b.status == 'cancel_requested' %}
+    | <i>Waiting for cancel approval</i>
+    
+  {% endif %}
+</div>
+{% empty %}
+  <p>No bookings yet.</p>
+{% endfor %}
+{% endblock %}

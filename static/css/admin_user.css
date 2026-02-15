@@ -1,0 +1,523 @@
+/* admin_user.css - Refined User Management Styles */
+
+/* Page Header */
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    font-size: 1.875rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: #666666;
+}
+
+.breadcrumb a {
+    color: #666666;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.breadcrumb a:hover {
+    color: #ffffff;
+}
+
+.breadcrumb span:not(.separator) {
+    color: #999999;
+}
+
+/* Table Container */
+.table-container {
+    background: #0f0f0f;
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #141414;
+    border-bottom: 1px solid #1f1f1f;
+}
+
+th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #888888;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+th:last-child {
+    text-align: right;
+    padding-right: 1.25rem;
+}
+
+tbody tr {
+    border-bottom: 1px solid #171717;
+    transition: all 0.15s ease;
+}
+
+tbody tr:hover {
+    background: #141414;
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+td {
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+    color: #cccccc;
+    vertical-align: middle;
+}
+
+td:last-child {
+    padding-right: 1.25rem;
+}
+
+/* Compact Data Display */
+td[data-label="Username"] {
+    font-weight: 500;
+    color: #ffffff;
+    font-size: 0.8rem;
+}
+
+td[data-label="Name"] {
+    color: #bbbbbb;
+    font-size: 0.85rem;
+}
+
+td[data-label="Email"] {
+    color: #888888;
+    font-size: 0.8rem;
+}
+
+td[data-label="Phone"] {
+    color: #888888;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Role Badges - Refined */
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 6px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.role-badge.customer {
+    background: rgba(100, 100, 100, 0.15);
+    color: #b0b0b0;
+    border: 1px solid rgba(100, 100, 100, 0.25);
+}
+
+.role-badge.staff {
+    background: rgba(255, 193, 7, 0.12);
+    color: #ffc107;
+    border: 1px solid rgba(255, 193, 7, 0.25);
+}
+
+.role-badge.admin {
+    background: rgba(33, 150, 243, 0.12);
+    color: #42a5f5;
+    border: 1px solid rgba(33, 150, 243, 0.25);
+}
+
+/* Status Badges */
+.status-badge {
+    font-weight: 500;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.status-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.status-badge.active {
+    color: #4ade80;
+}
+
+.status-badge.active::before {
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.5);
+}
+
+.status-badge.inactive {
+    color: #ef4444;
+}
+
+.status-badge.inactive::before {
+    background: #ef4444;
+}
+
+/* Action Buttons - Compact & Clean */
+.action-buttons {
+    display: flex;
+    gap: 0.375rem;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.action-buttons a {
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-buttons a:first-child {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.action-buttons a:first-child:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.action-buttons a:nth-child(2) {
+    background: transparent;
+    color: #999999;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.action-buttons a:nth-child(2):hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.action-buttons a:last-child {
+    background: transparent;
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.action-buttons a:last-child:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+/* Edit Form Container - Centered */
+.form-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1rem;
+}
+
+/* Edit Form Styles */
+form {
+    width: 100%;
+    max-width: 600px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #cccccc;
+    letter-spacing: 0.01em;
+}
+
+form input[type="text"],
+form input[type="email"],
+form select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    background: #141414;
+    border: 1px solid #252525;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    transition: all 0.2s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form select:focus {
+    outline: none;
+    border-color: #404040;
+    background: #1a1a1a;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.03);
+}
+
+form input::placeholder {
+    color: #666666;
+}
+
+form select {
+    cursor: pointer;
+}
+
+form > div {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+form button[type="submit"],
+form a {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+form button[type="submit"] {
+    background: #ffffff;
+    color: #000000;
+    border: none;
+}
+
+form button[type="submit"]:hover {
+    background: #e8e8e8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+}
+
+form a {
+    background: transparent;
+    color: #999999;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+form a:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    th, td {
+        padding: 0.75rem 0.875rem;
+    }
+    
+    .action-buttons {
+        gap: 0.25rem;
+    }
+    
+    .action-buttons a {
+        padding: 0.35rem 0.65rem;
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    td {
+        padding: 0.625rem 0;
+    }
+
+    td:last-child {
+        padding-right: 0;
+    }
+    
+    .main-content {
+        padding: 1rem;
+    }
+
+    .page-header {
+        margin: 60px 0 1rem 0;
+    }
+
+    .table-container {
+        border-radius: 8px;
+        border: none;
+        background: transparent;
+    }
+
+    /* Stack table for mobile */
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tbody tr {
+        background: #0f0f0f;
+        border: 1px solid #1f1f1f;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        padding: 1rem;
+    }
+
+    tbody tr:hover {
+        background: #141414;
+    }
+
+    tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    td {
+        padding: 0.625rem 0;
+        border-bottom: 1px solid #1a1a1a;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: right;
+    }
+
+    td:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        color: #888888;
+        letter-spacing: 0.05em;
+        text-align: left;
+    }
+
+    td[data-label="Actions"] {
+        flex-direction: column;
+        align-items: stretch;
+        
+    }
+
+    td[data-label="Actions"]::before {
+        margin-bottom: 0.5rem;
+        text-align: center;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    .action-buttons a {
+        width: 100%;
+        padding: 0.625rem;
+        font-size: 0.8rem;
+        text-align: center;
+        justify-content: center;
+    }
+
+    /* Form responsive */
+    .form-wrapper {
+        padding: 0.5rem;
+    }
+
+    form > div {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    form button[type="submit"],
+    form a {
+        width: 100%;
+    }
+
+    /* FIX: Make action buttons clickable on mobile */
+    td {
+        position: relative;
+    }
+
+    td::before {
+        pointer-events: none;
+    }
+
+    .action-buttons a {
+        position: relative;
+        z-index: 5;
+    }
+
+}
+
+/* Custom Scrollbar */
+.table-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #141414;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #3a3a3a;
+}
+
+/* Smooth Scroll */
+.table-container {
+    scroll-behavior: smooth;
+}
+
+/* Empty State (if needed) */
+tbody tr:only-child td {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #666666;
+}

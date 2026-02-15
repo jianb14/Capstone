@@ -1,0 +1,45 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+
+{% block content %}
+
+<h2>Admin Booking List</h2>
+
+{% for b in bookings %}
+
+    <div style="border:1px solid #ddd; padding:10px; margin:10px 0;">
+        <p><b>ID:</b> {{ b.id }}</p>
+        <p><b>User:</b> {{ b.user.username }}</p>
+        <p><b>Event:</b> {{ b.event_type }}</p>
+        <p><b>Date:</b> {{ b.event_date }}</p>
+        <p><b>Status:</b> {{ b.get_status_display }}</p>
+
+    
+    <a href="{% url 'admin_booking_detail' b.id %}">View</a>
+
+    {% if b.status == 'pending' %}
+    <a href="{% url 'admin_booking_action' b.id 'confirm' %}">Confirm</a> |
+    <a href="{% url 'admin_booking_action' b.id 'deny' %}">Deny</a>
+
+    {% elif b.status == 'cancel_requested' %}
+    <a href="{% url 'admin_cancel_action' b.id 'approve' %}">Approve Cancel</a> |
+    <a href="{% url 'admin_cancel_action' b.id 'deny' %}">Deny Cancel</a>
+
+    {% elif b.edit_requested %}
+    <a href="{% url 'admin_edit_action' b.id 'approve' %}">Approve Edit</a> |
+    <a href="{% url 'admin_edit_action' b.id 'deny' %}">Deny Edit</a>
+    {% endif %}
+
+
+    </div>
+
+    {% empty %}
+        <p>No bookings yet.</p>
+    {% endfor %}
+
+{% endblock %}
+
+
+
+

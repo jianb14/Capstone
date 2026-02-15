@@ -1,0 +1,67 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin_user.css' %}">
+
+<!-- Page Header with Breadcrumb -->
+<div class="page-header">
+    <h1>User Management</h1>
+    <div class="breadcrumb">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <span class="separator">/</span>
+        <span>Users</span>
+    </div>
+</div>
+
+<!-- User Table -->
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>USERNAME</th>
+                <th>NAME</th>
+                <th>EMAIL</th>
+                <th>ROLE</th>
+                <th>PHONE</th>
+                <th>STATUS</th>
+                {% if user.role == 'admin' %}
+                    <th>ACTIONS</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td data-label="Username">{{ u.username }}</td>
+                <td data-label="Name">{{ u.first_name }} {{ u.last_name }}</td>
+                <td data-label="Email">{{ u.email }}</td>
+                <td data-label="Role">
+                    <span class="role-badge {{ u.role }}">{{ u.role|upper }}</span>
+                </td>
+                <td data-label="Phone">{{ u.phone_number|default:"—" }}</td>
+                <td data-label="Status">
+                    <span class="status-badge {% if u.is_active %}active{% else %}inactive{% endif %}">
+                        {{ u.is_active|yesno:"Active,Inactive" }}
+                    </span>
+                </td>
+
+                {% if user.role == 'admin' %}
+                <td data-label="Actions">
+                    <div class="action-buttons">
+                        <a href="{% url 'admin_user_edit' u.id %}">Edit</a>
+                        <a href="{% url 'admin_user_toggle' u.id %}">
+                            {% if u.is_active %}Deactivate{% else %}Activate{% endif %}
+                        </a>
+                        <a href="{% url 'admin_user_delete' u.id %}"
+                            onclick="return confirm('Are you sure you want to delete this user?')">Delete</a>
+                    </div>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin_user.css' %}">
+
+<!-- Page Header with Breadcrumb -->
+<div class="page-header">
+    <h1>Edit User</h1>
+    <div class="breadcrumb">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <span class="separator">/</span>
+        <a href="{% url 'admin_user_list' %}">Users</a>
+        <span class="separator">/</span>
+        <span>Edit</span>
+    </div>
+</div>
+
+<!-- Form Wrapper for Centering -->
+<div class="form-wrapper">
+    <!-- Edit Form -->
+    <form method="post">
+        {% csrf_token %}
+
+        <label>First Name</label>
+        <input type="text" name="first_name" value="{{ u.first_name }}" required>
+
+        <label>Last Name</label>
+        <input type="text" name="last_name" value="{{ u.last_name }}" required>
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ u.email }}" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone_number" value="{{ u.phone_number }}" placeholder="09XXXXXXXXX">
+
+        <label>Role</label>
+        <select name="role" required>
+            <option value="admin" {% if u.role == 'admin' %}selected{% endif %}>Admin</option>
+            <option value="staff" {% if u.role == 'staff' %}selected{% endif %}>Staff</option>
+            <option value="customer" {% if u.role == 'customer' %}selected{% endif %}>Customer</option>
+        </select>
+
+        <div>
+            <button type="submit">Save Changes</button>
+            <a href="{% url 'admin_user_list' %}">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+
+<!--
+<h2>Edit User</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>First Name</label><br>
+    <input type="text" name="first_name" value="{{ u.first_name }}"><br><br>
+
+    <label>Last Name</label><br>
+    <input type="text" name="last_name" value="{{ u.last_name }}"><br><br>
+
+    <label>Email</label><br>
+    <input type="email" name="email" value="{{ u.email }}"><br><br>
+
+    <label>Phone</label><br>
+    <input type="text" name="phone_number" value="{{ u.phone_number }}"><br><br>
+
+    <label>Role</label><br>
+    <select name="role">
+        <option value="admin" {% if u.role == 'admin' %}selected{% endif %}>Admin</option>
+        <option value="staff" {% if u.role == 'staff' %}selected{% endif %}>Staff</option>
+        <option value="customer" {% if u.role == 'customer' %}selected{% endif %}>Customer</option>
+    </select><br><br>
+
+    <button type="submit">Save</button>
+    <a href="{% url 'admin_user_list' %}">Back</a>
+</form>
+
+
+
+-->

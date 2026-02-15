@@ -1,0 +1,38 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block content %}
+<h2>Booking Details - ID: {{ booking.id }}</h2>
+
+<h3>Customer Info</h3>
+<p><b>Username:</b> {{ booking.user.username }}</p>
+<p><b>Name:</b> {{ booking.user.first_name }} {{ booking.user.last_name }}</p>
+<p><b>Email:</b> {{ booking.user.email }}</p>
+<p><b>Phone:</b> {{ booking.user.phone_number }}</p>
+
+<h3>Booking Info</h3>
+<p><b>Event Type:</b> {{ booking.event_type }}</p>
+<p><b>Date:</b> {{ booking.event_date }}</p>
+<p><b>Time:</b> {{ booking.event_time }}</p>
+<p><b>Location:</b> {{ booking.event_location }}</p>
+<p><b>Number of Guests:</b> {{ booking.number_of_guests }}</p>
+<p><b>Package Type:</b> {{ booking.package_type }}</p>
+<p><b>Special Requests:</b> {{ booking.special_requests }}</p>
+<p><b>Total Price:</b> ₱{{ booking.total_price }}</p>
+<p><b>Status:</b> {{ booking.get_status_display }}</p>
+
+<a href="{% url 'admin_booking_list' %}">Back to Booking List</a>
+
+{% if booking.status == 'pending' %}
+    <a href="{% url 'admin_booking_action' booking.id 'confirm' %}">Confirm</a> |
+    <a href="{% url 'admin_booking_action' booking.id 'deny' %}">Deny</a>
+
+{% elif booking.status == 'cancel_requested' %}
+    <a href="{% url 'admin_cancel_action' booking.id 'approve' %}">Approve Cancel</a> |
+    <a href="{% url 'admin_cancel_action' booking.id 'deny' %}">Deny Cancel</a>
+
+{% elif booking.edit_requested %}
+    <a href="{% url 'admin_edit_action' booking.id 'approve' %}">Approve Edit</a> |
+    <a href="{% url 'admin_edit_action' booking.id 'deny' %}">Deny Edit</a>
+{% endif %}
+
+{% endblock %}

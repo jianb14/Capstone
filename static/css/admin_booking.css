@@ -1,0 +1,75 @@
+/* static/css/admin_booking.css */
+
+/* Re-using similar header styles for consistency */
+.page-header {
+    background: #1e1e1e;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    margin-bottom: 20px;
+}
+
+.page-header h2 { color: #fff; font-size: 1.4rem; }
+
+.table-responsive {
+    background: #1e1e1e;
+    border-radius: 6px;
+    border: 1px solid #333;
+    overflow-x: auto;
+    width: 100%;
+}
+
+.booking-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px; /* Wider requirement for bookings */
+}
+
+.booking-table th {
+    background: #252525;
+    color: #aaa;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+    white-space: nowrap;
+}
+
+.booking-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #2a2a2a;
+    color: #ddd;
+    font-size: 0.9rem;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.booking-table tr:hover { background: #2a2a2a; }
+
+/* Booking Status Colors */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-pending { background: rgba(255, 152, 0, 0.15); color: #ff9800; border: 1px solid #ff9800; }
+.status-confirmed { background: rgba(76, 175, 80, 0.15); color: #4caf50; border: 1px solid #4caf50; }
+.status-cancelled { background: rgba(244, 67, 54, 0.15); color: #f44336; border: 1px solid #f44336; }
+.status-cancel_requested { background: rgba(233, 30, 99, 0.15); color: #e91e63; border: 1px solid #e91e63; }
+
+/* Action Links inside Table */
+.action-links a {
+    font-size: 0.8rem;
+    margin-right: 8px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.link-view { color: #fff; }
+.link-confirm { color: #4caf50; }
+.link-deny { color: #f44336; }
+.link-approve { color: #2196f3; }

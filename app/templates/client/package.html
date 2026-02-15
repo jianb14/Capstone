@@ -1,0 +1,144 @@
+{% extends 'client/base.html' %}
+
+{% block content %}
+
+    <!-- PACKAGES PAGE -->
+    <div id="packages" class="page">
+        <section class="packages-hero">
+            <h1>Affordable Luxury Packages</h1>
+            <p>Choose the perfect package for your event. All packages include professional consultation, setup, and breakdown.</p>
+        </section>
+
+        <section class="packages-detailed">
+
+            <div class="packages-carousel-wrapper">
+                <button class="carousel-btn prev">&lt;</button>
+                <div class="packages-carousel">
+                    
+                    <div class="carousel-track">
+                        {% for package in packages %}
+                        <div class="package-card {% if package.is_featured %}featured{% endif %}">
+                            {% if package.is_featured %}
+                                <div class="package-badge">MOST POPULAR</div>
+                            {% endif %}
+
+                            <h3>{{ package.name }}</h3>
+                            
+                            <p class="package-price">₱{{ package.price }} <span>starting</span></p>
+
+                            {% if package.feature_list %}
+                                <ul class="package-features">
+                                    {% for feature in package.feature_list %}
+                                        <li>{{ feature }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+
+                            {% if package.notes %}
+                                <p class="package-notes">{{ package.notes }}</p>
+                            {% endif %}
+
+                            <hr>
+
+                            <p class="package-service-price"><span>Plus Service charge starts at</span> ₱{{ package.service_charge }}</p>
+
+                            <p>
+                                {% for s_feature in package.service_feature_list %}
+                                    {{ s_feature }}<br>
+                                {% endfor %}
+                            </p>
+
+                            {% if package.service_notes %}
+                                <p class="package-notes">{{ package.service_notes }}</p>
+                            {% endif %}
+
+                            <a href="{% url 'create_booking' %}" class="btn btn-primary"><span>Book Now</span></a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>   
+                <button class="carousel-btn next">&gt;</button>
+            </div>
+
+
+            <div style="max-width: 1000px; margin: 6rem auto 0; padding: 3rem; background: var(--gray); border: 2px solid var(--light-gray); text-align: center;">
+                <h2 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--white);">Need Something Custom?</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--dark-gray); margin-bottom: 2rem;">
+                    Every event is unique, and we're happy to create a completely customized package tailored to your specific needs, budget, and vision. Our team will work with you to design the perfect solution.
+                </p>
+                <a href="{% url 'package' %}" class="btn btn-primary"><span>Discuss Custom Package</span></a>
+            </div>
+
+            <div style="max-width: 1000px; margin: 6rem auto 0;">
+                <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 3rem; color: var(--white);">Add-Ons & Enhancements</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div style="padding: 2rem; background: var(--gray); border-left: 4px solid var(--white);">
+                        <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--white);">Extra Centerpieces</h3>
+                        <p style="color: var(--dark-gray);">₱800 each - Add more stunning table centerpieces to your package</p>
+                    </div>
+                    <div style="padding: 2rem; background: var(--gray); border-left: 4px solid var(--white);">
+                        <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--white);">Specialty Balloons</h3>
+                        <p style="color: var(--dark-gray);">₱200-500 each - Chrome, confetti, or custom-shaped balloons</p>
+                    </div>
+                    <div style="padding: 2rem; background: var(--gray); border-left: 4px solid var(--white);">
+                        <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--white);">LED Lighting</h3>
+                        <p style="color: var(--dark-gray);">₱2,000+ - Enhance installations with dramatic lighting effects</p>
+                    </div>
+                    <div style="padding: 2rem; background: var(--gray); border-left: 4px solid var(--white);">
+                        <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--white);">Floral Integration</h3>
+                        <p style="color: var(--dark-gray);">₱1,500+ - Combine balloons with fresh or silk florals</p>
+                    </div>
+                    <div style="padding: 2rem; background: var(--gray); border-left: 4px solid var(--white);">
+                        <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--white);">Extended Service</h3>
+                        <p style="color: var(--dark-gray);">₱1,000/hour - Need us to stay longer? We've got you covered</p>
+                    </div>
+                    <div style="padding: 2rem; background: var(--gray); border-left: 4px solid var(--white);">
+                        <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--white);">Rush Service</h3>
+                        <p style="color: var(--dark-gray);">+30% - Last-minute booking within 7 days</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <script>
+        const track = document.querySelector('.carousel-track');
+        const prevBtn = document.querySelector('.carousel-btn.prev');
+        const nextBtn = document.querySelector('.carousel-btn.next');
+
+        let index = 0;
+
+        function getItemWidth() {
+            return track.children[0].offsetWidth + 32; // 32 = 2rem gap
+        }
+
+        function updateCarousel() {
+            const itemWidth = getItemWidth();
+            track.style.transform = `translateX(-${index * itemWidth}px)`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            const maxIndex = track.children.length - 1;
+
+            if (index < maxIndex) {
+                index++;
+                updateCarousel();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (index > 0) {
+                index--;
+                updateCarousel();
+            }
+        });
+
+        // IMPORTANT: recalculate on resize
+        window.addEventListener('resize', () => {
+            updateCarousel();
+        });
+    </script>
+
+
+{% endblock content %}

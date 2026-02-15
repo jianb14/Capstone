@@ -1,0 +1,61 @@
+{% extends 'admin/admin_base.html' %}
+{% block content %}
+
+<h2>Package Management</h2>
+<a href="{% url 'admin_package_create' %}" class="btn btn-primary">+ Create Package</a>
+
+<div class="admin-package-grid">
+
+    {% for package in packages %}
+    <div style="border: 1px solid white; margin-bottom: 10px;" class="admin-package-card">
+
+        <!--{% if package.image %}
+            <img src="{{ package.image.url }}" width="100%">
+        {% endif %}-->
+
+        <h3>{{ package.name }}</h3>
+
+        {% if package.feature_list %}
+        <h4>Package Features</h4>
+        <ul>
+            {% for feature in package.feature_list %}
+                <li>{{ feature }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if package.notes %}
+            <p><strong>Notes:</strong> {{ package.notes }}</p>
+        {% endif %}
+
+        <p><strong>Price:</strong> ₱{{ package.price }}</p>
+
+        <hr>
+
+        <h4>Plus Services / Add-ons</h4>
+
+        <p><strong>Service Charge:</strong> ₱{{ package.service_charge }}</p>
+
+        
+        <p>
+            {% for s_feature in package.service_feature_list %}
+                {{ s_feature }}<br>
+            {% endfor %}
+        </p>
+
+        {% if package.service_notes %}
+        <p><strong>Additional Message:</strong> {{ package.service_notes }}</p>
+        {% endif %}
+
+
+        <div style="margin-top:10px;">
+            <a href="{% url 'admin_package_edit' package.id %}">Edit</a> |
+            <a href="{% url 'admin_package_delete' package.id %}">Delete</a>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

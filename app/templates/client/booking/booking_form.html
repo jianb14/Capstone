@@ -1,0 +1,79 @@
+{% extends 'client/base.html' %}
+
+{% block content %}
+<h2>{% if booking %}Edit Booking{% else %}Create Booking{% endif %}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Event Type</label>
+    <input type="text" name="event_type" value="{{ booking.event_type|default:'' }}" required>
+
+    <label>Event Date</label>
+    <input type="date" name="event_date" value="{{ booking.event_date|default:'' }}" required>
+
+    <label>Event Time</label>
+    <input type="time" name="event_time" value="{{ booking.event_time|default:'' }}">
+
+    <label>Location</label>
+    <input type="text" name="event_location" value="{{ booking.event_location|default:'' }}" required>
+
+    <label>Number of Guests</label>
+    <input type="number" name="number_of_guests" value="{{ booking.number_of_guests|default:'' }}" required>
+
+    <label>Package Type</label>
+    <input type="text" name="package_type" value="{{ booking.package_type|default:'' }}">
+
+    <label>Special Requests</label>
+    <textarea name="special_requests">{{ booking.special_requests|default:'' }}</textarea>
+
+    <label>Total Price</label>
+    <input type="number" step="0.01" name="total_price" value="{{ booking.total_price|default:'' }}" required>
+
+    <button type="submit">Save</button>
+</form>
+{% endblock %}
+
+
+
+
+
+
+
+
+<!--
+
+
+<h2>{% if booking %}Edit Booking{% else %}Create Booking{% endif %}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Event Type</label>
+    <input type="text" name="event_type" value="{{ booking.event_type|default:'' }}" required>
+
+    <label>Event Date</label>
+    <input type="date" name="event_date" value="{{ booking.event_date|default:'' }}" required>
+
+    <label>Event Time</label>
+    <input type="time" name="event_time" value="{{ booking.event_time|default:'' }}">
+
+    <label>Location</label>
+    <input type="text" name="event_location" value="{{ booking.event_location|default:'' }}" required>
+
+    <label>Number of Guests</label>
+    <input type="number" name="number_of_guests" value="{{ booking.number_of_guests|default:'' }}" required>
+
+    <label>Package Type</label>
+    <input type="text" name="package_type" value="{{ booking.package_type|default:'' }}">
+
+    <label>Special Requests</label>
+    <textarea name="special_requests">{{ booking.special_requests|default:'' }}</textarea>
+
+    <label>Total Price</label>
+    <input type="number" step="0.01" name="total_price" value="{{ booking.total_price|default:'' }}" required>
+
+    <button type="submit">Save</button>
+</form>
+
+-->
